@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Página de Teste - Front-end Otimizado</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #007BFF;
+            --primary-hover-color: #0056b3;
+            --light-gray-color: #f8f9fa;
+            --dark-text-color: #343a40;
+            --gray-text-color: #6c757d;
+            --border-color: #dee2e6;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light-gray-color);
+            color: var(--dark-text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px; /* Adiciona um padding para telas menores */
+            box-sizing: border-box;
+        }
+
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            width: 100%;
+            max-width: 450px;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            font-weight: 600;
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 30px;
+        }
+
+        img {
+            width: 100%;
+            height: auto; /* Altura automática para manter a proporção */
+            margin-bottom: 30px;
+            border-radius: 8px;
+            background-color: #eee; /* Um fundo caso a imagem demore a carregar */
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #1a1a1a;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        input[type="email"] {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: 'Poppins', sans-serif;
+            box-sizing: border-box;
+            transition: box-shadow 0.2s ease-in-out, border-color 0.2s ease-in-out;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.2);
+        }
+
+        #submit-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            transition: background-color 0.2s ease-in-out, transform 0.2s ease-in-out;
+        }
+
+        #submit-btn:hover {
+            background-color: var(--primary-hover-color);
+            transform: translateY(-3px);
+        }
+
+        #message {
+            margin-top: 20px;
+            font-weight: 600;
+            color: #28a745;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Formulário de Contato</h1>
+
+    <img src="logo.png"
+         alt="Ilustração de um ambiente de trabalho com computador e pessoas"
+         width="450"
+         height="338"/>
+
+    <form id="contact-form" onsubmit="return false;">
+        <label for="name">Nome</label>
+        <input type="text" id="name" placeholder="Digite seu nome completo">
+
+        <label for="email">E-mail</label>
+        <input type="email" id="email" placeholder="seu.email@exemplo.com">
+
+        <button id="submit-btn" type="button">Enviar</button>
+    </form>
+    <p id="message"></p>
+</div>
+
+<script>
+    document.getElementById('submit-btn').addEventListener('click', function () {
+        document.getElementById('message').textContent = 'Formulário enviado com sucesso!';
+        document.getElementById('name').value = '';
+        document.getElementById('email').value = '';
+    });
+</script>
+</body>
+</html>
